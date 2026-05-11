@@ -1,0 +1,462 @@
+:root {
+  color: #111111;
+  background: #fbf3ea;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #fbf3ea;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 42px 120px 64px;
+}
+
+.contact-shell {
+  width: min(100%, 734px);
+  margin: 0 auto;
+  padding: 25px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(89, 68, 48, 0.06);
+}
+
+h1 {
+  margin: 0 0 30px;
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.step-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 59px;
+  padding: 0;
+  border: 1px solid #bfc2c5;
+  border-radius: 3px;
+  list-style: none;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.step-nav li {
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #858585;
+  font-size: 14px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f4f4 100%);
+}
+
+.step-nav li:not(:last-child)::before,
+.step-nav li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -14px;
+  width: 27px;
+  height: calc(100% + 2px);
+  clip-path: polygon(0 0, 50% 50%, 0 100%, 2px 100%, 52% 50%, 2px 0);
+  background: #bfc2c5;
+  z-index: 2;
+}
+
+.step-nav li:not(:last-child)::after {
+  right: -12px;
+  background: #f8f8f8;
+  z-index: 3;
+}
+
+.step-nav span {
+  width: 23px;
+  height: 23px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(180deg, #b2b2b2 0%, #878787 100%);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.step-nav .active {
+  color: #111111;
+}
+
+.step-nav .active span {
+  background: linear-gradient(180deg, #f31a20 0%, #d5070d 100%);
+}
+
+.contact-form,
+.confirm-list {
+  border-top: 1px solid #dddddd;
+}
+
+.form-row,
+.confirm-row {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 29px;
+  padding: 14px 0;
+  border-bottom: 1px solid #dddddd;
+}
+
+.textarea-row {
+  padding-bottom: 14px;
+}
+
+.row-heading {
+  display: grid;
+  grid-template-columns: 1fr 39px;
+  align-items: center;
+  gap: 14px;
+}
+
+.row-heading label,
+.row-heading > span:first-child {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge {
+  width: 39px;
+  min-height: 25px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 10.8px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.badge.required {
+  color: #ffffff;
+  background: linear-gradient(180deg, #ee3739 0%, #d91f24 100%);
+}
+
+.badge.optional {
+  color: #111111;
+  background: #eeeeee;
+}
+
+.field-control {
+  min-width: 0;
+  width: 100%;
+  max-width: 425px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #bfc2c5;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 12.6px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select {
+  height: 27px;
+  padding: 0 11px;
+}
+
+select {
+  width: 262px;
+  max-width: 100%;
+  appearance: auto;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+  padding: 8px 11px;
+  line-height: 1.6;
+}
+
+textarea::placeholder {
+  color: #777777;
+  font-size: 12.6px;
+  opacity: 1;
+}
+
+input::placeholder {
+  font-size: 12.6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #828892;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+.hint {
+  margin: 9px 0 0;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.privacy-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 0.6px;
+}
+
+.check-label {
+  min-height: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-right: 1em;
+  color: #111111;
+  font-size: 12.6px;
+  font-weight: 800;
+}
+
+.check-label input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+input[type="file"] {
+  font-size: 12.6px;
+}
+
+.button-area,
+.confirm-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding-top: 32px;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 7px;
+  font-weight: 800;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.primary-button {
+  width: 340px;
+  max-width: 100%;
+  min-height: 75px;
+  display: inline-grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 0 30px 0 59px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #111827 0%, #101625 44%, #0d1422 100%);
+  box-shadow: 0 10px 22px rgba(17, 24, 39, 0.14);
+  font-size: 21px;
+}
+
+.primary-button span {
+  justify-self: center;
+}
+
+.secondary-button {
+  width: 118px;
+  min-height: 49px;
+  color: #111111;
+  background: #eeeeee;
+  font-size: 15px;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(17, 24, 39, 0.18);
+}
+
+.confirm-panel {
+  margin-top: -4px;
+}
+
+.confirm-row p {
+  min-height: 32px;
+  margin: 0;
+  padding: 7px 0;
+  color: #222222;
+  font-size: 12.6px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.complete-panel {
+  margin: 60px auto 0;
+  padding: 66px 24px;
+  max-width: 570px;
+  text-align: center;
+  border-top: 1px solid #dddddd;
+  border-bottom: 1px solid #dddddd;
+}
+
+.complete-panel h2 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.complete-panel p {
+  margin: 0;
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 24px 18px 42px;
+  }
+
+  .contact-shell {
+    padding: 20px 16px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    font-size: 21px;
+  }
+
+  .step-nav {
+    margin-bottom: 32px;
+  }
+
+  .step-nav li {
+    min-height: 32px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .step-nav span {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .form-row,
+  .confirm-row {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    padding: 12px 0;
+  }
+
+  .row-heading {
+    grid-template-columns: 1fr 34px;
+    gap: 14px;
+  }
+
+  .row-heading label,
+  .row-heading > span:first-child {
+    font-size: 14px;
+  }
+
+  .badge {
+    width: 34px;
+    min-height: 21px;
+    font-size: 9px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  select {
+    height: 27px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  select,
+  textarea,
+  .confirm-row p {
+    font-size: 11.7px;
+  }
+
+  textarea {
+    min-height: 120px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  textarea::placeholder,
+  input::placeholder {
+    font-size: 11.7px;
+  }
+
+  .hint {
+    font-size: 12px;
+  }
+
+  .check-label {
+    gap: 1px;
+    font-size: 11.7px;
+  }
+
+  .check-label input {
+    width: 21px;
+    height: 21px;
+  }
+
+  input[type="file"] {
+    font-size: 11.7px;
+  }
+
+  .primary-button {
+    min-height: 62px;
+    padding: 0 18px 0 39px;
+    font-size: 18px;
+  }
+
+  .confirm-actions {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .secondary-button {
+    width: 100%;
+    max-width: 380px;
+  }
+}
